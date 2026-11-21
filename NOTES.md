@@ -28,6 +28,7 @@ OpenAI model: `gpt-5.6-luna`
 - The server-side Keygen flow was tested with a local stub and correctly passed the bearer token and read the returned key.
 - Made-up sample reports load from browser storage.
 - Selecting 6th, 7th, or 8th grade includes that grade in the report request and AI prompt.
+- The optional school room-number field appears in the form, saved report details, and AI prompt without requesting a home address.
 - Choosing “I don't know” shows the teacher-name field.
 - Submitting a report reveals a clear prompt to tell a teacher, counselor, or trusted adult when help is needed.
 - The AI route is connected and shows a friendly key/internet message when the local environment cannot reach OpenAI.

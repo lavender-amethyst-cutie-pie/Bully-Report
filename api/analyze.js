@@ -49,6 +49,7 @@ module.exports = async function handler(request, response) {
       firstName: String(body.firstName || '').trim(),
       grade: String(body.grade || '').trim(),
       teacherName: String(body.teacherName || '').trim(),
+      roomNumber: String(body.roomNumber || '').trim(),
       followUp: String(body.followUp || '').trim(),
       stage,
     });

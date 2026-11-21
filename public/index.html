@@ -57,9 +57,9 @@
             <label for="description">What happened?</label>
             <textarea id="description" rows="7" required placeholder="Example: Someone keeps making hurtful comments about me during lunch..."></textarea>
 
-            <div class="privacy-note"><strong>Privacy reminder:</strong> Use only a first name and grade. Do not enter a full name, address, phone number, password, photo, or exact location.</div>
+            <div class="privacy-note"><strong>Privacy reminder:</strong> Use only a first name, grade, and school room number if needed. Do not enter a full name, home address, phone number, password, photo, or other exact location.</div>
 
-            <div class="two-column">
+            <div class="three-column">
               <div>
                 <label for="first-name">Person's first name (optional)</label>
                 <input id="first-name" maxlength="40" placeholder="Example: Jordan" />
@@ -73,6 +73,10 @@
                   <option value="8">8th grade</option>
                   <option value="unknown">I don't know</option>
                 </select>
+              </div>
+              <div>
+                <label for="room-number">Room number (optional)</label>
+                <input id="room-number" maxlength="20" inputmode="numeric" placeholder="Example: 204" />
               </div>
             </div>
 

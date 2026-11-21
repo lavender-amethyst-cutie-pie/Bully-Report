@@ -154,7 +154,7 @@ async function readBrief() {
   return fs.readFile(path.join(PROJECT_DIR, 'BRIEF.md'), 'utf8');
 }
 
-function buildUserMessage({ report, firstName, grade, teacherName, followUp, stage }) {
+function buildUserMessage({ report, firstName, grade, teacherName, roomNumber, followUp, stage }) {
   const stageInstruction = stage === 'questions'
     ? 'This is the first turn. Ask no more than two short questions that help understand urgency. Do not accuse anyone.'
     : 'This is the final guidance turn. Use the answers to give about four short sentences explaining the safest next step.';
@@ -165,6 +165,7 @@ function buildUserMessage({ report, firstName, grade, teacherName, followUp, sta
     `Person first name (optional): ${firstName || 'not provided'}`,
     `Grade (optional): ${grade || 'not provided'}`,
     `Teacher name (optional): ${teacherName || 'not provided'}`,
+    `School room number (optional): ${roomNumber || 'not provided'}`,
     `User follow-up (optional): ${followUp || 'not provided'}`,
   ].join('\n');
 }
@@ -179,7 +180,7 @@ async function callOpenAI(apiKey, details, brief) {
       },
       body: JSON.stringify({
         model: API_MODEL,
-        instructions: `${brief}\n\nAdditional safety rules for Bully Report:\n- You are a helper, not a judge. Never say a person is guilty and never promise that a report is harmless.\n- Treat uncertainty as a reason for adult review. Recommend a trusted adult, counselor, administrator, or school safety team.\n- If there is immediate danger, a weapon, a planned attack, an injury, or a person may hurt themselves or someone else, tell the user to move to safety and call 911 or local emergency services. Do not tell them to confront anyone.\n- Use calm, kind language. Do not shame, insult, threaten, or repeat hateful content more than needed.\n- Never ask for a full name, address, phone number, password, photo, or exact location. A first name and grade are enough.\n- Do not invent laws or legal conclusions. Say that school policy and local law may vary and that a trusted adult should help.\n- Keep responses short and easy for a middle-school student to understand.`,
+        instructions: `${brief}\n\nAdditional safety rules for Bully Report:\n- You are a helper, not a judge. Never say a person is guilty and never promise that a report is harmless.\n- Treat uncertainty as a reason for adult review. Recommend a trusted adult, counselor, administrator, or school safety team.\n- If there is immediate danger, a weapon, a planned attack, an injury, or a person may hurt themselves or someone else, tell the user to move to safety and call 911 or local emergency services. Do not tell them to confront anyone.\n- Use calm, kind language. Do not shame, insult, threaten, or repeat hateful content more than needed.\n- Never ask for a full name, home address, phone number, password, photo, or exact home location. A first name, grade, and optional school room number are enough.\n- Do not invent laws or legal conclusions. Say that school policy and local law may vary and that a trusted adult should help.\n- Keep responses short and easy for a middle-school student to understand.`,
         input: buildUserMessage(details),
         max_output_tokens: 300,
       }),

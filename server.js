@@ -102,6 +102,7 @@ const server = http.createServer(async (request, response) => {
         firstName: String(body.firstName || '').trim(),
         grade: String(body.grade || '').trim(),
         teacherName: String(body.teacherName || '').trim(),
+        roomNumber: String(body.roomNumber || '').trim(),
         followUp,
         stage,
       });

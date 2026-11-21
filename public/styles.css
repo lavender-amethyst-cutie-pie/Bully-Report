@@ -84,6 +84,7 @@ textarea { resize: vertical; min-height: 110px; }
 textarea:focus, input:focus, select:focus { outline: 3px solid rgba(91, 75, 219, .18); border-color: var(--purple); }
 .privacy-note { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--blue); color: #3c557d; font-size: .88rem; }
 .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.three-column { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 button { font: inherit; cursor: pointer; }
 .primary-button, .secondary-button { display: inline-flex; justify-content: center; align-items: center; border: 0; border-radius: 12px; padding: 13px 18px; font-weight: 800; }
 .primary-button { width: 100%; margin-top: 22px; background: linear-gradient(135deg, var(--coral), #ff8b68); color: white; box-shadow: 0 10px 20px rgba(255, 109, 104, .22); }
@@ -125,7 +126,7 @@ button:disabled { cursor: wait; opacity: .55; }
   .orbit-two { top: 54px; width: 320px; height: 185px; }
   .pill-top { right: 0; }
   .pill-bottom { bottom: 20px; right: 0; }
-  .steps-card, .layout-grid, .two-column { grid-template-columns: 1fr; }
+  .steps-card, .layout-grid, .two-column, .three-column { grid-template-columns: 1fr; }
   .steps-row { grid-template-columns: 1fr; gap: 14px; }
   .examples-card { position: static; }
   h1 { font-size: clamp(2.45rem, 12vw, 4rem); }

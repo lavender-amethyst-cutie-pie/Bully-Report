@@ -41,6 +41,7 @@
       firstName: document.querySelector('#first-name').value.trim(),
       grade: grade.value,
       teacherName: document.querySelector('#teacher-name').value.trim(),
+      roomNumber: document.querySelector('#room-number').value.trim(),
       report: document.querySelector('#description').value.trim(),
     };
   }
@@ -105,7 +106,13 @@
       const title = document.createElement('strong');
       title.textContent = report.sample ? 'Made-up example' : `Saved report · ${report.createdAt || 'This computer'}`;
       const detail = document.createElement('span');
-      detail.textContent = `${report.firstName || 'No first name'} · ${report.grade || 'Grade not listed'} · ${report.description}`;
+      const details = [
+        report.firstName || 'No first name',
+        report.grade || 'Grade not listed',
+        report.roomNumber ? `Room ${report.roomNumber}` : '',
+        report.description,
+      ].filter(Boolean);
+      detail.textContent = details.join(' · ');
       item.append(title, detail);
       savedList.appendChild(item);
     });
