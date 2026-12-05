@@ -17,6 +17,7 @@
   const statusMessage = document.querySelector('#status-message');
   let latestReport = null;
   let latestQuestions = '';
+  let answerHistory = [];
 
   function showMessage(message, kind) {
     statusMessage.textContent = message;
@@ -61,7 +62,12 @@
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, stage, followUp: followUp.value.trim() }),
+        body: JSON.stringify({
+          ...data,
+          stage,
+          followUp: followUp.value.trim(),
+          previousAnswers: answerHistory.slice(-6),
+        }),
       });
       const result = await response.json();
       if (!response.ok) {
@@ -74,6 +80,9 @@
       }
 
       latestReport = data;
+      if (result.text) {
+        answerHistory = [...answerHistory, result.text].slice(-6);
+      }
       if (stage === 'questions') {
         latestQuestions = result.text;
         resultTitle.textContent = 'Questions from the AI';

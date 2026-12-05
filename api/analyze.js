@@ -32,6 +32,7 @@ module.exports = async function handler(request, response) {
       : (request.body || {});
     const report = String(body.report || '').trim();
     const stage = body.stage === 'guidance' ? 'guidance' : 'questions';
+    const previousAnswers = Array.isArray(body.previousAnswers) ? body.previousAnswers : [];
 
     if (report.length < 5) {
       sendError(
@@ -51,6 +52,7 @@ module.exports = async function handler(request, response) {
       teacherName: String(body.teacherName || '').trim(),
       roomNumber: String(body.roomNumber || '').trim(),
       followUp: String(body.followUp || '').trim(),
+      previousAnswers,
       stage,
     });
 

@@ -20,6 +20,9 @@ OpenAI model: `gpt-5.6-luna`
 - The server gets the AI key from `getKey()`, which asks MindDo at `KEYGEN_URL/api/lookup-key`, caches the returned key until `expiresAt`, and refreshes once if OpenAI rejects it.
 - `.env` remains ignored by Git.
 - Saves on this computer only for now.
+- Added problem-focused answers for threats, physical harm, identity-based harassment, online harm, repeated behavior, and general concerns.
+- Added a short real California school-safety fact to the AI guidance and kept the wording aimed at grades 5–9.
+- Added per-session answer history so new reports are told not to copy earlier answers, with a safe different fallback if an exact repeat is returned.
 
 ## Verification
 
@@ -33,6 +36,8 @@ OpenAI model: `gpt-5.6-luna`
 - Submitting a report reveals a clear prompt to tell a teacher, counselor, or trusted adult when help is needed.
 - The AI route is connected and shows a friendly key/internet message when the local environment cannot reach OpenAI.
 - A real local AI request reached OpenAI, but the existing local key was rejected as invalid. A valid local key or working `KEYGEN_URL`/`KEYGEN_TOKEN` pair is still needed for a successful live AI answer.
+- `node --test` passes the problem-focus and no-repeat checks.
+- The local health route still returns 200 and the home page still returns 200 after the change.
 
 ## Vercel
 

@@ -85,6 +85,7 @@ const server = http.createServer(async (request, response) => {
       const report = String(body.report || '').trim();
       const stage = body.stage === 'guidance' ? 'guidance' : 'questions';
       const followUp = String(body.followUp || '').trim();
+      const previousAnswers = Array.isArray(body.previousAnswers) ? body.previousAnswers : [];
 
       if (report.length < 5) {
         sendError(
@@ -104,6 +105,7 @@ const server = http.createServer(async (request, response) => {
         teacherName: String(body.teacherName || '').trim(),
         roomNumber: String(body.roomNumber || '').trim(),
         followUp,
+        previousAnswers,
         stage,
       });
 

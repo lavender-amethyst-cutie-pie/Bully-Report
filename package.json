@@ -4,6 +4,7 @@
   "private": true,
   "description": "A simple, safety-first bullying and harassment report helper for the Presidential SI Challenge.",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   }
 }
