@@ -19,9 +19,43 @@
   let latestQuestions = '';
   let answerHistory = [];
 
+  const teacherGuidance = {
+    urgent: {
+      title: 'Get help right now.',
+      body: 'Move away from danger, do not confront anyone, and tell a trusted adult immediately. Call 911 if someone may be hurt soon.',
+    },
+    physical: {
+      title: 'You deserve help staying safe.',
+      body: 'Stay with a trusted adult and explain what happened. If anyone is hurt or the danger is happening now, get emergency help.',
+    },
+    identity: {
+      title: 'Your identity deserves respect.',
+      body: 'Show the exact words or actions to a teacher, counselor, parent, or administrator and ask what school complaint steps are available.',
+    },
+    online: {
+      title: 'Keep online harm from spreading.',
+      body: 'Do not reply or forward the message. Save it if safe, then block or report the account and show it to a trusted adult.',
+    },
+    repeated: {
+      title: 'A repeated problem is worth reporting.',
+      body: 'Write down dates, places, words, and witnesses if you can. Show the record to a trusted adult and ask what support can help next.',
+    },
+    general: {
+      title: 'It is okay to ask for help.',
+      body: 'Tell a teacher, counselor, or trusted adult what happened, especially if you feel unsafe or are unsure what to do. You can show them what you wrote.',
+    },
+  };
+
   function showMessage(message, kind) {
     statusMessage.textContent = message;
     statusMessage.className = `message ${kind || ''}`;
+  }
+
+  function renderTeacherPrompt(focus) {
+    const guidance = teacherGuidance[focus] || teacherGuidance.general;
+    const title = document.createElement('strong');
+    title.textContent = guidance.title;
+    teacherPrompt.replaceChildren(title, document.createTextNode(` ${guidance.body}`));
   }
 
   function updateTeacherField() {
@@ -83,6 +117,7 @@
       if (result.text) {
         answerHistory = [...answerHistory, result.text].slice(-6);
       }
+      renderTeacherPrompt(result.focus);
       if (stage === 'questions') {
         latestQuestions = result.text;
         resultTitle.textContent = 'Questions from the AI';

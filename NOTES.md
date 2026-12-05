@@ -23,6 +23,7 @@ OpenAI model: `gpt-5.6-luna`
 - Added problem-focused answers for threats, physical harm, identity-based harassment, online harm, repeated behavior, and general concerns.
 - Added a short real California school-safety fact to the AI guidance and kept the wording aimed at grades 5–9.
 - Added per-session answer history so new reports are told not to copy earlier answers, with a safe different fallback if an exact repeat is returned.
+- Updated the bottom green help box so its heading and next step match the detected problem focus instead of repeating one message.
 
 ## Verification
 
@@ -38,6 +39,7 @@ OpenAI model: `gpt-5.6-luna`
 - A real local AI request reached OpenAI, but the existing local key was rejected as invalid. A valid local key or working `KEYGEN_URL`/`KEYGEN_TOKEN` pair is still needed for a successful live AI answer.
 - `node --test` passes the problem-focus and no-repeat checks.
 - The local health route still returns 200 and the home page still returns 200 after the change.
+- The green help box now uses different safe guidance for urgent, physical, identity-based, online, repeated, and general reports.
 
 ## Vercel
 
