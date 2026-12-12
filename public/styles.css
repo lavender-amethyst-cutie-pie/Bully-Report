@@ -15,13 +15,14 @@
 }
 
 * { box-sizing: border-box; }
+.material-symbols-rounded { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 1.25rem; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; font-feature-settings: "liga"; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: #faf9ff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
 .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .site-header { position: relative; z-index: 2; background: rgba(255, 255, 255, .82); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
 .header-inner { display: flex; justify-content: space-between; align-items: center; min-height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 900; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.04em; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: var(--purple); color: #fff; font-size: 1rem; box-shadow: 0 6px 12px rgba(101, 71, 232, .25); }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: var(--purple); color: #fff; font-size: 1.1rem; box-shadow: 0 6px 12px rgba(101, 71, 232, .25); }
 .header-tag { display: inline-flex; align-items: center; gap: 7px; color: var(--purple); font-size: .85rem; font-weight: 800; white-space: nowrap; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #2cb67d; box-shadow: 0 0 0 4px rgba(44, 182, 125, .14); }
 .hero { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; padding: 70px 42px 36px; margin: 24px 0 28px; border-radius: 36px; overflow: hidden; background: linear-gradient(135deg, #4730bd 0%, #7253e8 54%, #9a75ef 100%); color: #fff; box-shadow: 0 26px 70px rgba(78, 54, 191, .25); }
@@ -39,11 +40,11 @@ h2 { margin-bottom: 10px; font-size: 1.45rem; line-height: 1.15; letter-spacing:
 .hero-copy { max-width: 540px; color: #eeeaff; font-size: 1.13rem; }
 .hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 27px; }
 .hero-button { display: inline-flex; align-items: center; gap: 18px; padding: 13px 17px 13px 19px; border-radius: 14px; background: #fff; color: var(--purple-dark); font-weight: 900; text-decoration: none; box-shadow: 0 10px 24px rgba(31, 20, 93, .22); }
-.hero-button span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: #ffd36b; }
+.hero-button span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: #ffd36b; font-size: 1.1rem; }
 .hero-note { color: #e6e0ff; font-size: .83rem; font-weight: 750; }
 .hero-art { min-height: 350px; }
 .shield-card { position: absolute; z-index: 2; top: 54px; left: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 210px; height: 225px; border: 5px solid rgba(255, 255, 255, .55); border-radius: 42% 42% 48% 48%; background: linear-gradient(145deg, #ff887f, #ff5f72); color: #fff; text-align: center; transform: translateX(-50%) rotate(4deg); box-shadow: 0 22px 32px rgba(32, 13, 93, .25); }
-.shield-card-mark { display: grid; place-items: center; width: 62px; height: 62px; margin-bottom: 12px; border: 3px solid rgba(255, 255, 255, .65); border-radius: 18px 18px 24px 24px; background: rgba(255, 255, 255, .16); font-size: 1rem; font-weight: 900; letter-spacing: .08em; }
+.shield-card-mark { display: grid; place-items: center; width: 62px; height: 62px; margin-bottom: 12px; border: 3px solid rgba(255, 255, 255, .65); border-radius: 18px 18px 24px 24px; background: rgba(255, 255, 255, .16); font-size: 2.1rem; }
 .shield-card strong { font-size: 1.4rem; line-height: 1.02; letter-spacing: -.04em; }
 .shield-card small { margin-top: 13px; color: #ffe8e3; font-size: .75rem; font-weight: 800; }
 .art-orbit { position: absolute; left: 50%; border: 1px solid rgba(255, 255, 255, .24); border-radius: 50%; transform: translateX(-50%); }
@@ -54,7 +55,7 @@ h2 { margin-bottom: 10px; font-size: 1.45rem; line-height: 1.15; letter-spacing:
 .pill-bottom { bottom: 52px; right: 7%; transform: rotate(-7deg); }
 .safety-banner { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; margin-top: 6px; padding: 13px 16px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 16px; background: rgba(255, 243, 191, .96); color: #44365d; }
 .safety-banner p { margin: 0; font-size: .88rem; }
-.safety-icon { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e7aa19; color: #fff; font-weight: 900; }
+.safety-icon { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e7aa19; color: #fff; font-size: 1.1rem; }
 .steps-card, .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
 .steps-card { display: grid; grid-template-columns: .7fr 1.3fr; gap: 28px; align-items: center; padding: 27px 29px; margin-bottom: 28px; }
 .section-intro h2 { margin: 0; font-size: 1.3rem; }
@@ -62,7 +63,7 @@ h2 { margin-bottom: 10px; font-size: 1.45rem; line-height: 1.15; letter-spacing:
 .step-item { display: flex; gap: 10px; align-items: flex-start; }
 .step-item strong { display: block; font-size: .82rem; }
 .step-item p { margin: 3px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.35; }
-.step-icon { display: grid; flex: 0 0 36px; place-items: center; width: 36px; height: 36px; border-radius: 12px; font-size: 1.1rem; font-weight: 850; }
+.step-icon { display: grid; flex: 0 0 36px; place-items: center; width: 36px; height: 36px; border-radius: 12px; font-size: 1.25rem; }
 .step-purple { background: var(--lavender); }
 .step-coral { background: #ffe4e2; }
 .step-mint { background: var(--mint); }
